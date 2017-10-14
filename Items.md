@@ -1,43 +1,35 @@
-This page covers all items Blockbuster mod adds in the game. All these items are available in the Blockbuster's creative tab. There are 5 items, in total, available in this mod.
+本页面包含了所有来自Blockbuster页面的物品。这些物品都会在Blockbuster的创造物品栏出现。这个Mod总计有5个物品。
 
-### Actor Configuration Device
+### 演员设置装备
 
-*Actor configuration device* has only one function. Its function is to allow users to manage visual properties of an **actor**. Use this item on an **actor** to bring up an *actor configuration* GUI.
+*演员设置装备* 只有一个功能。就是允许用户管理 **演员** 视觉上的设定。在 **演员** 上使用它来显示 *演员设置* GUI。
 
-With this GUI, you can change **actor's** outer look using morph picker and visibility. Keep in mind, when an **actor** is attached to **director block**, those visual properties should be rather changed in **director block** GUI and not in *actor configuration* GUI (because visuals will be overwritten on the next **director block** playback).
+有了这个GUI，你可以改变一些 **演员** 的选项，比如伪装，倾斜角度，可见，还可以 *冻结* 一个 **演员**（就是让他保持静止，不会被影响）。
 
-### Actor Spawn Egg
+**记住了**，当一个 **演员** 被链接到了一个 **导演方块**，这些视觉设定应该去 **导演方块** GUI设定，而不应该在 *演员设置* GUI里设定（因为视觉会被下一次回放 **导演方块** 时被覆盖）。
 
-As any monster spawn egg, actor spawn egg spawns a default **actor** `steve` with crash test dummy skin.
+所以如果你只是把某些演员当作装饰品（就是一些不动的人，或者一些OBJ模型的装饰品）才在里面设置。
 
-For more information, see page about **[actors](./Actors)**.
+### 生成 演员
 
-### Director Block
+就像任意一个怪物生成蛋，这会生成一个默认的 **演员** `steve`，带着一个随便乱画的崩溃测试皮肤。
 
-Director block is a special block which is responsible for organizing the actor crew.
+更多信息，前往 [**演员**](./Actors.md) 页面查看。
 
-For more information, see page about **[director blocks](./Director-Block)**.
+### 导演方块
 
-### Playback Button
+导演方块是个特别的方块用来管理演员人群。
 
-*Playback button* is an item which is responsible for toggling playback of **director block** to which it is attached. It also starts **camera profile**, depending on its options.
+更多信息，前往 [**导演方块**](./Director-Block.md) 查看。
 
-To attach a *playback button* to **director block**, you need to right click on **director block** while holding a *playback button* in your hand, a GUI will appear where you can set a camera mode for *playback button*.
+### 播放按钮
 
-Currently supported camera modes:
+*播放按钮* 是一个物品用来控制被绑定的 **导演方块** 的回放。如果Aperture存在的话，他也可能会启动一个 **相机配置文件**，这依赖于它的配置。
 
-- `Do nothing` – only toggles playback of attached **director block**.
-- `Plays camera` – plays currently loaded **camera** profile.
-- `Load and play camera` – loads (if needed) and plays a **camera** profile specified in the `Profile filename` field above the `Camera mode` field.
+如要将*播放按钮* 绑定到 **导演方块**, 你需要用 *播放按钮* 右键点击 **导演方块**，然后播放按钮就会被绑定到 **导演方块**。
 
-You can use "tab completion" for `Profile filename` field.
+如果Aperture存在的话，当你要绑定 *播放按钮* 到一个 **导演方块** 上，一个GUI将会出现，这里你可以设置使用 *播放按钮* 时相机的模式。
 
-When you use (right click) *playback button*, it will start director block's playback and, depending on the camera options, bound camera profile playback. If you sneak while using *playback button*, it will **teleport you** on attached director block (very handy feature if you have multiple director blocks pretty far apart).
+现在支持的相机模式：
 
-### Registering Device
-
-*Registering device* is an item which is responsible for attaching **actors** to attached **director block**. *Registering device* item texture is a reference to Futurama's career chip tool.
-
-To attach a **director block** to *registering device*, you simply use *registering item* on a **director block**. From then, you can use this item on **actors** to attach them to attached **director block**.
-
-Since `1.4.7`, an attached *registering device* item can be use to open **director block** GUI. This very useful and makes managing replays in **director block** much easier.
+ - `什么都不做`
