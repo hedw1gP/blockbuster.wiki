@@ -19,3 +19,9 @@
 也许是一个Bug，或者用错了Metamorph版本。在上报bug前，请确定你用了正确Metamorph和Blockbuster的版本。
 
 为了查找你需要什么版本的Metamorph，前往 <!-- 操他妈多复杂的 --> 更新日志：[GitHub](https://github.com/mchorse/blockbuster/blob/master/CHANGELOG.md) 或者解压 `blockbuster.jar` (随便哪个解压工具)然后用 ~~vim~~ 文本编辑器打开文件 `CHANGELOG.md`。
+
+### 为什么中文翻译这么烂！
+
+只有我一个人翻译整个项目，能力有限qwq
+
+不过，你仍可以帮助翻译，详情请看[主页](./Home)。
