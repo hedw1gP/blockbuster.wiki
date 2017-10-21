@@ -32,61 +32,61 @@
 
 **自定义模型** 也可能有*皮肤*。默认情况下，若你未选择**演员**的皮肤，它将会使用默认的测试崩溃材质映射到你的**自定义模型**。如要将*皮肤*加入到模型中，你需要：
 
-- Create `skins` folder in your model's folder (for example, `config/blockbuster/models/racoon/skins` or world save's `blockbuster/models/racoon/skins`).
-- Put there your PNG image skins.
+- 在模型的文件夹中创建 `skins` 文件夹 (比如， `config/blockbuster/models/racoon/skins` 或者地图目录的 `blockbuster/models/racoon/skins`)。
+- 把你的PNG皮肤放进去。
 
-This process assumes that you already put your **自定义模型** in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **自定义模型**).
+这操作只是假设你已将**自定义模型**放入了 `config` 或地图目录。在那里放置的所有皮肤将只对那个模型有用。如果你有任何关于皮肤映射的问题，问题应该在你的材质大小（你应该修正皮肤图像尺寸来符合**自定义模型**）。
 
-If you add skins if game is already up and running, you may want to execute `/model request` command to update skins (and also 自定义模型).
+如果你是在游戏正在运行的时候添加的皮肤，你应该要运行一下 `/model request` 命令来更新皮肤和自定义模型。
 
-## OBJ models
+## OBJ模型
 
-自定义模型 by themselves aren't cool enough because they're *blocky*? Fear not, in `1.4.9`, OBJ loader was introduced and you can use custom geometry and texture UVs for you 自定义模型!
+自定义模型看起来不够酷，因为看起来太*方块*了？那么 `1.4.9` 以后就是你的菜了！从这个版本开始，加入了OBJ加载器，你便可以在你的自定义模型上用自定义形状和材质UV了！
 
-In order to load a OBJ model, you need learn few things first.
+为了加载一个OBJ模型，你得先学习一些东西。
 
-1. OBJ models **do not** replace 自定义模型 completely, but rather they replace the geometry, UVs and normal data for every corresponding limb names. So basically, you can have both OBJ and 自定义模型 cube limbs in the same model.
-2. OBJ models use the same texture from `skins` folder as 自定义模型, so you'll have to include textures fro both OBJ model and default cubed limbs in the **same texture**.
-3. Every limb that has the same name as an object in OBJ model, would be replaced with OBJ data (but only if `providedObj` property of 自定义模型 is set to `true` or "Provides OBJ model?" checkbox is checked in model editor).
+1. OBJ模型**并不**完全代替了自定义模型，事实上只是在相应肢体位置上替换了形状，UV和普通数据。所以简单说。你可以在同一模型中使用OBJ和自定义模型提供的肢体。
+2. OBJ模型使用者与自定义模型同样来自 `skins` 文件夹的材质，所以你得用**同样的材质**来附着OBJ模型和自定义模型。
+3. 每个肢体若有着与OBJ文件内相同的物体名称，会被OBJ数据替换（这只在自定义模型的 `provideObj` 属性为 `true` 时，或在模型编辑器中的 “提供OBJ模型？”选项框打上了勾时有效）。
 
-If you got it, we're ready to add OBJ to a 自定义模型. *Video tutorial coming soon*.
+我希望你看懂了，下面来添加OBJ模型到自定义模型。*视频教程待定*
 
-### Adding OBJ model to 自定义模型
+### 添加OBJ模型到自定义模型
 
-So I assume you already have some 自定义模型 that will use an OBJ model. First go into integrated model editor. Press the cog icon, check "Provides OBJ model?", press "Done" button, save the model and exit the GUI.
+我假定你已经有了一些将用于OBJ模型的自定义模型。首先进入模型编辑器，点击齿轮图标，勾选“提供OBJ模型？”，按下“完成”，保存模型，退出GUI。
 
-Now we can place the actual `.obj` file. I assume you have some `.obj` model. Copy/drag it to model's folder (where you have your `model.json` file), and rename it to `model.obj`, this file will be used for loading OBJ data.
+现在我们可以放真材实料了。我假定你有一些 `.obj` 模型文件，复制或拖动它到模型的文件夹 (就是 `model.json` 的地方) ，重命名它为 `model.obj` ，这文件将会用于载入OBJ数据。
 
-Once you get back to Minecraft, you will or not be able to see your OBJ model rendered on 自定义模型. In any case, the OBJ loading mechanism is simply **replaces** limbs in the 自定义模型 with the same name as in the OBJ file.
+回到Minecraft中。你*有可能*会看见你的OBJ模型渲染在自定义模型上了。在任何情况下，加载器只是**替换**了与OBJ文件内相同名称的物体。
 
-Unfortunately, OBJ files don't provide the median point (i.e. the anchor), so you gotta do it manually. In `1.4.9`, there is a special field introduced in the Pose section. This field specifies the origin of OBJ file. If you input some correct values, you might get the correct anchor. Well, that's it.
+非常不幸的是，OBJ文件不提供锚点，所以你需要自己手动调节。在 `1.4.9` 的姿势区中，有一个特殊的框，这个框有着详细的OBJ源信息。如果你填入了一些正确的值，你也许可以得到正确的锚点。就这么多。
 
-## Default 自定义模型
+## 默认自定义模型
 
-By default, Blockbuster comes with three default **自定义模型**, `steve`, `alex` and `fred`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins) and `fred` is like `steve` but 64x64 (4px wide arms, overlay layer, 64x64 skins).
+默认情况下，Blockbuster自带了3个默认的**自定义模型**，`steve`, `alex` 和 `fred`。`steve`模型看起来就像Steve一样 (没有附加层，64x32的皮肤) ，`alex` 是Alex的模型 (3px细胳膊，带附加层，64x64的皮肤) ，`fred` 看起来是 `steve` 不过64x64 (4px胳膊，带附加层，64x64的皮肤)。
 
-By default, it would probably will be sufficient to use these two models for the most cases.
+平常情况下，也许用这些模型应该是足够的了。
 
-To add a skin for those two models you just follow steps from above, except acquiring and putting a **自定义模型** into the model folder, and using `steve`, `alex` or `fred` for model's folder name. Path examples:
+若要为上面的模型添加皮肤的话，你需要按照上面的步骤，除了获取一个**自定义模型**，之后使用 `steve`，`alex` 或 `fred` 作为模型的文件夹名。路径例子：
 
 - `config/blockbuster/models/steve/skins`
-- World save's `blockbuster/models/steve/skins`
+- 地图目录的 `blockbuster/models/steve/skins`
 - `config/blockbuster/models/alex/skins`
-- World save's `blockbuster/models/alex/skins`
+- 地图目录的 `blockbuster/models/alex/skins`
 - `config/blockbuster/models/fred/skins`
-- World save's `blockbuster/models/fred/skins`
+- 地图目录的 `blockbuster/models/fred/skins`
 
-Default models can be **overriden** (since `1.4.9`). Simple place your own `model.json` file into any of default models (`steve`, `alex` or `fred`) and refresh models.
+默认的模型可以被**覆盖**（从 `1.4.9` 起）。直接将你的 `model.json` 文件放入任何默认模型文件夹（`steve`，`alex` 或 `fred`）之后刷新模型。
 
-### Which default model to use?
+### 我该用哪个默认模型？
 
-It might seem confusing to choose a right model for a player skin from 3 models, but let me try to explain you which model to use (and where to put a skin):
+看起来你在给3个模型选择合适的皮肤时遭到了困难。不过没关系，我来给你解释下你该用哪个模型（并且该放在哪里）：
 
-* If you have 64x32 skin, you use `steve` and put the skin into `models/steve/skins`
-* If you have 64x64 skin:
-    * and you want your actor to have 3-pixel wide arms, you use `alex` and put the skin into `models/alex/skins`
-    * and you want your actor to have 4-pixel wide arms, you use `fred` and put the skin into `models/fred/skins`
+* 如果你有 64x32 的皮肤，使用 `steve` ，将皮肤放入 `models/steve/skins`
+* 如果你有 64x64 的皮肤:
+    * 你还想让演员拥有 3px 细胳膊，使用 `alex` ，将皮肤放入 `models/alex/skins`
+    * 你还想让演员拥有 4px 胳膊，使用 `fred` ，将皮肤放入 `models/fred/skins`
 
-## Aftermath
+## 之后
 
-For more information, see page about [actors](./Actors).
+更多信息，前往 [演员](./Actors)。
