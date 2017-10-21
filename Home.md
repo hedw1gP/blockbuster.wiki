@@ -31,3 +31,9 @@
 <!-- 有些傻吊们会毁掉整个服务器的体验的 -->
 
 所以，本mod只适合私人，局域网和单人游戏服务器。
+
+### 关于中文翻译
+
+如果你有意愿参加和改进翻译，且具备一些基本**Git**使用能力（其实很简单，`git checkout`, `git clone`, `git add`, `git commit`, `git push`, `git pull`基本就能解决在翻译下的用途），注册一个GitHub账号，**fork** 一下 [mchorse/bockbuster](https://github.com/mchorse/blockbuster)，然后在dev分支里进行编辑 `help` 文件夹。
+
+如果有什么翻译错误，而你却不会使用GitHub？没问题！在目前翻译组织的情况下你可以给 Howard Zheng (ycwei982) 在 [Twitter](https://twitter.com/ycwei982)，[新浪微博](https://weibo.com/ycwei982) 发送私信。你也可以加入 [McHorse Tunnel QQ群](https://jq.qq.com/?_wv=1027&k=5LlhDNh) 来反馈你遇到的Bug或翻译错误等等。
