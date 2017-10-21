@@ -1,6 +1,6 @@
-**Player recording** is the most important feature, *I tell ya*. It's as fundamental for you machinimas as breathing in real life (probably). 
+**玩家录制** 是最重要的功能，*我跟你讲*。它在你的短片中的重要性，如同你与氧气的关系一般（也许）。
 
-**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, the format is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
+**玩家录制** 是储存在地图目录`blockbuster/records` 文件夹的文件，其保存着可以回放的玩家和动作信息。The extension of a **player recording** is a generic `*.dat` file extension, however, the format is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
 
 Older versions of Blockbuster mod (prior `1.4`), stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
 
