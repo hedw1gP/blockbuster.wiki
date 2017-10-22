@@ -1,55 +1,55 @@
 **玩家录制** 是最重要的功能，*我跟你讲*。它在你的短片中的重要性，如同你与氧气的关系一般（也许）。
 
-**玩家录制** 是储存在地图目录`blockbuster/records` 文件夹的文件，其保存着可以回放的玩家和动作信息。The extension of a **player recording** is a generic `*.dat` file extension, however, the format is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
+**玩家录制** 是储存在地图目录`blockbuster/records` 文件夹的文件，其保存着可以回放的玩家和动作信息。玩家录制的扩展名是一般的 `*.dat`，然而格式是gzip压缩的[NBT](http://minecraft.gamepedia.com/NBT_format)。你可以用类似于NBTExplorer之类的软件，查看里面的东西。
 
-Older versions of Blockbuster mod (prior `1.4`), stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
+旧版的(早于 `1.4`)Blockbuster Mod是以二进制格式保存的，就算格式上有一点点微小的变动，也会导致版本之间不兼容。
 
-You should read first secion of this page, because second section (`Data storage`) is a technical documentation. You probably won't need to know how data is stored, however, make sure to check out **[actions](./Actions)** page, if you're planning to use `/record set` command.
+你应该阅读本页的第一部分，因为第二部分（**数据储存**）是一个技术文档。你也许不需要了解数据是如何储存的，但如果你想计划使用 `/record set` 命令时，你就应该去看看 **[动作](./Actions)** 页面。
 
-## Playing and recording player recordings
+## 播放及录制玩家回放
 
-To record a **player recording** you can use:
+如要录制一个**玩家回放**，你可以使用：
 
-- `/action record` **command**.
-- Interact (while sneaking) with attached **actor** to **director block** while holding no items.
-- Press `Record` button in **director block** GUI, open up chat and press `click here` label.
+- `/action record` **命令**。
+- 手上空着和已经被链接到**导演方块**的**演员**蹲着交互。
+- 在**导演方块**GUI里，按下录制按钮，打开聊天框，按一下 `点击这里` 。
 
-To playback a **player recording** you can use:
+如要播放一个**玩家回放**，你可以使用：
 
-- `/action play` **command**.
-- Use an attached *playback button* to **director block**.
+- `/action play` **命令**。
+- 用一个已经绑定在**导演方块**的*播放按钮*。
 
-For more information, see pages about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
+更多信息，查看 **[演员](./Actors)**, **[命令](./Commands)** 和 **[物品](./Items)** 页面。
 
-## Data storage
+## 数据储存
 
-Every **player recording** has a root tag compound with some meta information and the actual recorded data. 
+每一个**玩家录制**都有一个根标签，复合着一些元数据以及实际上录制的数据。
 
-- `Version` (short) – version of **player recording** file format. Will be used in future to fix or read older **player recordings**. Currently it's always `131`, and Blockbuster doesn't really use this property, yet.
-- `Delay` (byte) – delay in ticks between frames. It let's Blockbuster mod how fast to playback this **player recording**. You can change this value by changing the `Recording delay` mod option. `1` is 20 frames recorded per second, `2` is 10 frames recorded per second, `3` is about 6 frames recorded per second, and so on. Bigger the number, it will take less space for player recording. Unfortunately, anything above `2` is unusable, since there's no interpolation (*coming soon...*).
-- `Frames` (list of compound tags) – contains actually recorded data for every frame.
+- `Version` (短整型) – **玩家录制** 的文件格式版本。未来会用于修复或读取旧版本的**玩家录制**。目前总是 `131`，说实话，Blockbuster还没有用到这个属性呢……
+- `Delay` (字节) – 在帧之间的tick延迟。可以让Blockbuster mod知道该以多快的速度播放这个**玩家录制**。你可以通过在mod设置中的 `录制延时` 来修改本数值。`1` 是1秒录制20帧，`1` 是1秒录制10帧，`1` 是1秒录制6帧，以此类推。数值越大，玩家录制文件所占的空间越小。但非常不幸，任何大于 `2` 的数值都不可用，因为没有插值（*将会推出……*)。
+- `Frames` (一列表的复合标签) – 包含了每一个帧实际上录制的数据。
 
-### Frames list
+### Frames 列表
 
-Frames list consist out of compound tags which for every entry (compound tag) stores information about *frame*. **Frame** consist out of basic properties which are being injected into actor during playback.
+Frames列表，由复合标签构成秒，每一个都储存着 *一帧* 的信息。**一帧** 由基本属性构成，这些属性都会在播放录制时由演员表达出来。
 
-Here are all properties which are stored inside one *frame*:
+这里写下了*一帧*内储存的属性：
 
-- `X`, `Y`, `Z` (float) – position in the world
-- `MX`, `MY`, `MZ` (float) – motion (used for elytra)
-- `RX`, `RY`, `RZ` (float) – rotation (yaw, pitch and yaw head respectively)
-- `MRX`, `MRY` (float) – mount's rotation (present only when actor is riding)
-- `Fall` (float) – fall distance
-- `Airborne` (boolean) – in air?
-- `Elytra` (boolean) – using elytra?
-- `Ground` (boolean) – on ground?
-- `Sneaking` (boolean) - is sneaking?
-- `Sprinting` (boolean) – is sprinting?
-- `Hands` (byte) – active hand indicator
-- `Action` (compound) – stores type of an *action* and its data
+- `X`, `Y`, `Z` (浮点数) – 在地图中的位置
+- `MX`, `MY`, `MZ` (浮点数) – 移动动作 (用于鞘翅)
+- `RX`, `RY`, `RZ` (浮点数) – 倾斜 (依次为偏航，仰角和头的偏航)
+- `MRX`, `MRY` (浮点数) – 载具的倾斜 (只在演员驾驶时存在)
+- `Fall` (浮点数) – 掉落距离
+- `Airborne` (布尔值) – 是否浮空？
+- `Elytra` (布尔值) – 是否在使用鞘翅？
+- `Ground` (布尔值) – 是否在地上？
+- `Sneaking` (布尔值) - 是否在蹲着？
+- `Sprinting` (布尔值) – 是否在冲刺？
+- `Hands` (字节) – 被激活的一只手
+- `Action` (复合) – 储存各种*动作*的种类及其数据。
 
-For every **player recording** *frame*, it also stores an *action*, if there any. Otherwise, there's no `Action` compound tag. Every *action* stores its data and type:
+对于每一个 **玩家录制** *帧*，它也同样保存着一个*动作*。否则就没有 `Action` 复合标签了。每*一动作*储存着数据和类型：
 
-- `Type` (byte) – type of the action
+- `Type` (字节) – 动作的类型
 
-For more information about data structure for every action, take a look at page about **[actions](./Actions)**.
+关于每一个动作的数据类型结构的更多数据，请前往 **[动作](./Actions)** 页面查看。
