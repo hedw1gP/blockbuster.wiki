@@ -1,28 +1,30 @@
-This page is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order, though.
+本页面是更为详细的**命令**文档。所有**命令**由字母表排列。*次级命令* 是以逻辑顺序来排列的。
 
-### Command Syntax Legend
+### 命令句法解释
 
-|Symbol|Description|
+|标示|说明|
 |------|-----------|
-|Wrappped in `<` and `>`|Required command argument.|
-|Wrapped in `[` and `]`|Optional command argument.|
-|`|` in the argument|Or (for example, `<a|b>` is a value either `a` or `b`).|
-|`...` on the end of argument|Multiple values, semantics are usually described in appropriate section.|
+|由`<` 和 `>`包围|必须参数。|
+|由`[` 和 `]`包围|可选参数。|
+|在参数后的 `...` |多个值，含义通常会在合适的地方解释。|
 
-# Action command
+另外：在参数里的`|` ：或者 （举个例子, `<a|b>` 就是 `a` 或 `b`的任何一个）。
 
-Action **command** is responsible for providing *sub-commands* for playing/recording **player recording**. It has *sub-commands* for recording a **player recording**, playing back **player recording**, stopping recording, and managing **client-side** player recordings.
+# 动作命令
 
-For more information, see page about **[player recording](./Player-Recording)** and **[actors](./Actors)**.
+动作**命令**提供了一些*次级命令*用来播放/录制**玩家录制**。其内部包括了用于录制**玩家录制**，播放**玩家录制**，停止**玩家录制**，以及用来管理**客户端**上玩家录制的*次级命令*。
 
-## Recording player recordings
+更多信息，前往 **[玩家录制](./Player-Recording)**和**[演员](./Actors)** 页面。
 
-To record a player recording or stop recording, you would use following syntax of action **command**:
+## 录制玩家录制
 
-    /action record <filename> [x] [y] [z]
+如要录制或或停止录制一个玩家录制，你应该用以下**命令**句式：
 
-This will start recording **player recording** with name `<filename>`. You can also specify optionally `[x]`, `[y]` and `[z]` coordinates of **director block** to make it playback all **actors** except the one that has same `<filename>`. This is helpful if you want to be synchronize **player recording** with other **actors** from the same **director block**.
+    /action record <文件名> [x] [y] [z]
 
+这将开始录制名为`<文件名>`的**玩家录制**。你也可以自愿制定**导演方块**的`[x]`, `[y]`, `[z]`坐标用来在录制时同时播放除了有同样`<文件名>`的所有**演员**。这个功能会在你想让同一**导演方块**中的**演员**的**玩家录制**保持同步起到作用。
+
+当你想停止
 When you'll want to stop recording, you can either input the same command again, or use following *sub-command*:
 
     /action stop
