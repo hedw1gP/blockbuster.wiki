@@ -11,22 +11,21 @@
 - 左侧边栏 – 包括一个用于添加*幽灵演员*的框，可滚动的**演员**列表，以及 `初始化` 按钮。
 - 右面板 – 包括可编辑的**演员**回放，若在左侧边栏已选择了一个**演员**。
 
-如要添加一个**演员**到**导演方块**，你既可以用*激活设备*还可以用在“导演方块”标题下的框。
-To add an **actor** to **director block**, you can either use *registering item* or use the field under "Director block" title. Simply enter `<filename>` of the **player recording**, press `Enter` key, select newly created *replay* (that's how stored **actors** called in **director block**), and start editing.
+如要添加一个**演员**到**导演方块**，你既可以用*激活设备*还可以用在“导演方块”标题下的框。在里面写上你想用的**玩家录制**的`<filename>`（文件名），`回车`，选择最近创建的*回放*（这是在**导演方块**中储存**演员**方式的说法），然后录制。
 
-Right panel has the same fields as *actor configuration* GUI, but with an expansion of metadata fields like `Name` (`[name_tag]`), `Recording ID` (`<filename>`) and `Can be killed?` (`[invincibility]`). There are also buttons in the top section for several actions:
+右面板有着与*演员设置设备*GUI一样的框，不过多了点元数据的框比如`名字`(`[name_tag]`)，`录制ID`（`<filename>`），和`可死亡吗？`（`[invincibility]`）。在面板的上方还有几个按钮：
 
-- `Detach` button is responsible for detaching an attached actor with *registering item*. Basically it will make this *replay* into a *ghost actor* *replay*.
-- `Remove` button will remove this *replay* from **director block**.
-- `Record` button will send you a message in the chat with a clickable a command to start recording a *ghost actor* attached to this **director block**. Keep in mind, though, if you renamed `Recording ID` after clicking `Record` button, you'll have to click it again to generate a new command.
-- `Duplicate` button will duplicate currently selected replay and add it to the end. Very helpful for creating lots of replay entries with similar morphs.
+- `脱离`按钮用于分离一个用*激活设备*绑定上来的演员。简单说这会使这个*回放*变为*幽灵演员回放*。
+- `移除`按钮将会从**导演方块**中移除本*回放*。
+- `录制`按钮将会在聊天框中发出一条含有可点击命令的信息，用来开始录制一个已链接到**导演方块**的*演员*。不过请注意，如果你在点击`录制`后修改了`录制ID`，你需要重新点击下`录制`来生成一个新的命令。
+- `拷贝`按钮按钮将会在左列表的末尾处复制一份当前选择的回放。在创建大量同样伪装的回放时非常有用。
 
-Other than that, it's the same thing as using **commands**, but more convenient and friendly.
+另外说下，其实这些东西与使用**命令**没有区别，只不过对用户来说更为方便和友好。
 
-## Redstone outlets
+## 红石输出
 
-On the west and east sides of **director blocks**, there are two icons of *play* (white triangle) and *stop* (white square). Both of those sides can power redstone contraptions.
+在导演方块的左右两面，有两个图标，*播放* （白三角）和*停止*（白正方形）。这两边都能为红石电路提供电源。
 
-When a **director block** is playing, the *play* side will send redstone signal on the *play* side of **director block**. When **director block** isn't playing, it will send redstone signal on the *stop* side of the **director block**.
+当**导演方块**在播放时，*播放* 一侧会发出红石信号，反之*停止*一侧会发出红色信号。
 
-Keep in mind that there's always one side (*play* or *stop*) that sends redstone signal, most of the time, though, it's the *stop* side.
+请注意，总有一侧（*播放*或*停止*）会发出红石信号，大多数情况下，是*停止*发出信号。
