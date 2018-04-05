@@ -69,7 +69,7 @@
 
 平常情况下，也许用这些模型应该是足够的了。
 
-若要为上面的模型添加皮肤的话，你需要按照上面的步骤，除了获取一个 **自定义模型**，之后使用 `steve`，`alex` 或 `fred` 作为模型的文件夹名。路径例子：
+若要为上面的模型添加皮肤的话，你需要按照上面的步骤，但无需获取一个 **自定义模型**，之后使用 `steve`，`alex` 或 `fred` 作为模型的文件夹名。路径例子：
 
 - `config/blockbuster/models/steve/skins`
 - 地图目录的 `blockbuster/models/steve/skins`

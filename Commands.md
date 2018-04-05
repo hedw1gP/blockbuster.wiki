@@ -64,36 +64,36 @@
 
 如果你在 **导演方块** 播放时再 `play`，**命令** 会告诉你已经在播放了。如果你在 **导演方块** 停止时再 `stop`，**命令** 会告诉你 **导演方块** 没有在播放。
 
-# Model command
+# 模型命令
 
-Model command is a **client-side** command which has some pretty useful utility functions related to models and textures.
+模型命令是用于 **客户端** 的命令。内含一些用于模型和材质的实用工具。
 
-## Requesting models
+## 请求模型
 
-To request models from the server, you simply type in the **command** line:
+如要从服务器上请求模型，用这条 **命令**：
 
     /model request
 
-There are no arguments for this **command**. When the models from the server has arrived on the client, this **command** will inform how much models and skins have been downloaded from the server.
+这个 **命令** 不要求任何参数。当客户端获取完服务器上的模型后，**命令** 会告诉你已经从服务器上下载了多少模型和皮肤文件。
 
-## Exporting models
+## 导出模型
 
-To export a model from the game, you use following syntax of model **command**:
+如要从游戏中导出一个模型，你应该用以下模型 **命令** 句式：
 
     /model export <mob_type> [data_tag]
 
-You can cycle through available options for `<mob_type>` using "tab completion."
+你可以使用 「Tab 自动完成」 来轮选可用的 `<mob_type>`。
 
-If the model was successfully exported, it will leave a message with the link to the exported **custom model** on your disk. Otherwise it may fail due to:
+如果模型成功导出了，一条带有指向导出的 **自定义模型** 的链接会留在屏幕上。否则可能是因为以下原因导致失败：
 
-- Not a living mob type.
-- IO error (not enough space, no permission to save file to the disk, etc.).
+- 不是一个活体类型。
+- 读写错误（没有足够空间，没有权限写入等等……）
 
-**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in [McME](https://mchorse.github.io/mcme/) or integrated model editor to achieve the desired result for your model.
+**提示**： 这个命令并不完美，而且只适用于导出游戏里生物的简易形状。你也许会用 [McME](https://mchorse.github.io/mcme/) 或者集成模型编辑器来达到你想要的状态。
 
-## Clearing the texture cache
+## 清除材质缓存
 
-With `/model clear` command, you can clear texture cache for any of Blockbuster skins.
+有了 `/model clear` 命令，你可以清除所有的 Blockbuster 皮肤缓存。
 
     /model clear
 
