@@ -28,41 +28,41 @@
 
     /action stop
 
-## Playing back player recording
+## 回放玩家录制
 
-To playback already recorded **player recording**, you would use following syntax of action **command**:
+如要回放一个已录制的 **玩家录制**，你应该使用一下 **命令** 语句：
 
     /action play <filename> [name_tag] [model] [skin] [invincibility]
 
-This will play a **player recording** with a *ghost actor*. If only `<filename>` specified, it will playback **player recording** with dummy **actor**. Otherwise it will play an **actor** with given `[name_tag]` name, **custom model** `[model]`, `[skin]` and with `[invincibility]`.
+这将以 *幽灵演员* 方式播放 **玩家录制**。若只指定了 `<filename>`，就会以默认 **演员** 来回放 **玩家录制**，否则就会以 `[name_tag]` 的名字，`[model]` 的 **自定义模型**，`[skin]` 皮肤和 `[invincibility]`（是否隐身）来播放一个 **演员**。
 
-All of those arguments are strings, except `[invincibility]` flag. `[invincibility]` can be either `0`, `false` or `1`, `true`. By default it's `false`.
+除了 `[invincibility]`，所有的参数都是字符串。`[invincibility]` 既可以是 `0`、`false`，也可以是 `1`、`true`。
 
-**Important**: you can't specify a Metamorph morph with this command. Unfortunately, this command only works with Blockbuster's **[custom models](./Custom-Models)**.
+**重要**: 不幸的是，你不能使用本命令指定一个 Metamorph 的伪装。这个命令只能使用 Blockbuster 的 **自定义模型**。
 
-## Managing client loaded player recordings
+## 管理客户端已加载的玩家录制
 
-Due to how **player recording** works, Blockbuster mod also provides some **commands** for managing **player recordings** in case if something unexpected may happen. Basically, to force unloading or reloading of **player recordings**.
+由于 **玩家录制** 的工作方式缘故，Blockbuster mod 也提供一些 **命令** 用来在某些意外情况下的 **玩家录制** 管理。基本上就是强制重载和卸载 **玩家录制**。
 
-You can request **player recording** from the server using this *sub-command* syntax:
+你可以用以下 *次级命令* 句式来从服务器上请求 **玩家录制**：
 
     /action request <filename>
 
-This will request a **player recording** from the server to be delivered on the client and saved in the memory for storage (until server will decide to unload **player recording**).
+这将会让客户端去请求服务器上的 **玩家录制**，并储存在内存中（直到服务端决定卸载 **玩家录制**）。
 
-You can also clear loaded **player recordings** on the client. Simply invoke this *sub-command*:
+你也可以从客户端上清除已加载的 **玩家录制**。使用以下 *次级命令*：
 
     /action clear
 
-# Director command
+# 导演命令
 
-Director **command** starts, stops or toggles **director block** playback at specified coordinates. use following **command** syntax:
+导演 **命令** 用于开始，停止或切换对应坐标上的 **导演方块** 的回放。用以下 **命令** 句式：
 
     /director <play|toggle|stop> <x> <y> <z>
 
-The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a **director block**, it will inform you that there's no **director block** at given coordinates.
+每次使用命令都会有反馈信息。若 **命令** 无法找到 **导演方块**，它会告诉你在给予的坐标上没有 **导演方块**。
 
-If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
+如果你在 **导演方块** 播放时再 `play`，**命令** 会告诉你已经在播放了。如果你在 **导演方块** 停止时再 `stop`，**命令** 会告诉你 **导演方块** 没有在播放。
 
 # Model command
 
