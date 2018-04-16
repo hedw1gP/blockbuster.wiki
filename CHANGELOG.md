@@ -2,6 +2,31 @@
 
 Blockbuster的更新日志。
 
+## 版本 1.4.10 (模型方块)
+
+​
+这次更新添加了两个新的功能，然后也清理了一下代码（是为了下次更新，别急，这还是个开头）。
+
+与 Metamorph `1.1.5` 和 Aperture `1.1` **兼容**。这不意味着未来的 Metamorph 和 Aperture 版本不会兼容，但旧版的可能不兼容了。
+
+<a href="https://youtu.be/r3BpwMBDxwk"><img src="https://img.youtube.com/vi/r3BpwMBDxwk/0.jpg"></a> 
+
+​
+* 加入了可以附加变化（基本上是冻结演员的替换），以方块形式放置伪装的**模型方块**。
+* 加入了无需 JSON 模型的 OBJ 模型加载支持（更多信息请看百科）
+* 加入了 `item_use_block` 动作，允许你录制放烟花，使用骨粉，打火石等等的动作
+* 加入了 `/model reload` 命令，允许在服务器一侧重载模型
+* 加入了 `/director loops` 命令， 允许重复播放导演方块
+* 添加了在游戏内菜单（暂停）的模型编辑器入口
+* Blockbuster GUI 不再会暂停游戏
+* 命令 `/model clear` 现在会从缓存材质中移除属于 Blockbuster 的所有材质，而不仅仅是缺失的（黑紫方块材质）
+* 移除了冻结演员勾选框功能
+* 移除了用于兼容 1.3 的黑科技
+* 移除了属于模型和 `/model request` 命令的代码
+* 升级 1.12 build 到 1.12.2
+
+在 [CurseForge](https://minecraft.curseforge.com/projects/blockbuster) 上下载。别忘了安装 [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。
+
 ## 版本 1.4.9 (相机更新)
 
 本次更新主要是针对我的新 [Aperture](https://minecraft.curseforge.com/projects/aperture) mod (用图形界面来设置相机的Mod)。这就意味着所有Blockbuster相机代码都被删掉了。
