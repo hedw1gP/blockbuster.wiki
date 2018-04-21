@@ -97,45 +97,45 @@
 
     /model clear
 
-This **command** will simple walk over all cached texture objects in Minecraft's texture manager and remove them (both from the manager and from GPU memory). This might be useful in the event if you stuck with *pink and purple* errored texture (after changing the path or renaming the file) or simply reloading only Blockbuster skins (instead of triggering the whole resource pack reloading mechanism).
+本 **命令** 会遍历一遍在 Minecraft 材质管理器中所有已缓存的材质然后删除它们（同时从材质管理器和 GPU 内存）。这也许在你遇到令人头疼的 *紫黑* 错误材质（改了皮肤文件名或者移动了路径）或只是想要重载下 Blockbuster 的皮肤（无需调用整个材质包重载）的情况下有用。
 
-## Replacing textures in texture cache
+## 在材质缓存中替换材质
 
-`/model` command also allows you to replace different cached textures in the texture manager.
+`/model` 命令也允许你在材质管理器中替换不同的已缓存的皮肤。
 
     /model replace_texture <target> [replace]
 
-Both `<target>` and `[replace]` arguments are resource location arguments in format `domain:path/to/some/resource` (for example `minecraft:textures/entity/pig/pig.png`).
+`<target>` 和 `[replace]` 这两个参数都是以 `域名:某个/资源/的/路径` 为格式的（比如 `minecraft:textures/entity/pig/pig.png`）。
 
-If `[replace]` is specified, then this **command** would replace `<target>` with `[replace]`. Make sure that `[replace]` texture is already loaded in the texture manager. After you executed the command, you'll see the effect in changed texture.
+如果指定了 `[replace]`，这个 **命令** 将会用 `[replace]` 的材质去替换 `<target>`。确保 `[replace]` 材质已在材质管理器中加载了。运行命令后，你就能看见效果。
 
-Here's an example:
+这是一个例子：
 
     /model replace_texture minecraft:textures/entity/pig/pig.png minecraft:textures/entity/enderman/enderman.png
 
-This **command** example will replace pig's texture to enderman's texture. Make sure that both enderman's and pig's textures were **already loaded** (simply by placing both of them in the world).
+这个 **命令** 将用末影人的材质替换到猪的材质。确保这两个材质都 **已加载** 了（就是在世界里放置出这两个生物）。
 
-To reverse the effect, i.e. change the texture back to what it was, simply don't specify `[replace]` argument.
+如要撤销这个操作，不用指定 `[replace]` 就行。
 
     /model replace_texture minecraft:textures/entity/pig/pig.png
 
-This command will change pig's texture back to pig.
+这个命令将会把猪的材质还原。
 
-**Note**: this **command** requires the knowledge of the Minecraft's engine.
+**提示**：这条 **命令** 需要了解 Minecraft 的引擎。
 
-# Record command
+# 录制命令
 
-In `1.4.7`, a new **command** was added to Blockbuster. This **command** is responsible providing sub-commands for working with **player recording** actions. It can be used for retreiving information about **player recording** or individual actions, searching for actions, and modifying them.
+从 `1.4.7` 起，Blockbuster 加入了一个新 **命令**。这个 **命令** 包含了一些用于 **玩家录制** 的次级命令。它可以用来获得关于 **玩家录制** 和单独动作的信息，搜索编辑动作。
 
-For more information, see **[player recording](./Player-Recording)** and **[actions](./Actions)** pages.
+更多信息，查看 **[玩家录制](./Player-Recording)** 和 **[动作](./Actions)** 页面。
 
-## Get information about player recording
+## 获取玩家录制信息
 
-With `/record info` sub-command, you can get information about player recording. Use following syntax of the command:
+使用 `/record info` 次级命令，你可以获取有关玩家录制的信息。使用以下命令句式：
 
     /record info <filename>
 
-This command will output some properties of **player recording** such as version of format, delay betweeen frames, how many frames it contains, and few more.
+这个命令将会输出关于 **玩家录制** 的一些属性，比如格式版本，帧之间的延迟，内含有多少帧，等等。
 
 ## Get information about an action
 
