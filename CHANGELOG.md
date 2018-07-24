@@ -2,6 +2,96 @@
 
 Blockbuster的更新日志。
 
+## 版本 1.5（图形用户界面和自定义模型）
+
+Blockbuster `1.5` 是一个改进了几乎整个 mod 的大型更新。`1.5` 的主要内容是：对 OBJ 的改进支持，更新后的图形用户界面，改进的伤害控制和绿幕功能。
+
+与 Metamorph `1.1.6` 和 Aperture `1.1` **兼容**。这不意味着未来的 Metamorph 和 Aperture 版本不会兼容，但旧版的可能不兼容了。
+
+<a href="https://youtu.be/g5zrqiI_Udk"><img src="https://img.youtube.com/vi/g5zrqiI_Udk/0.jpg"></a> 
+
+#### 通用
+
+* 添加了绿色方块，用来建立绿幕
+* 添加了绿色天空的选项，让天空完全变绿（和绿色方块在一起用最好）
+* 添加了自定义伪装保留，如果没有找到模型，它仍会创建一个没有模型的伪装
+* 加入了俄语本地化（感谢 Andruxioid）
+* 修复了另一个专用服务器崩溃（由 AzureZhen 报告）
+* 修复了专用服务器不会保留伪装信息的问题（不加载自定义模型）
+* 移除了从生成蛋刷出的演员的回放和激活装置链接演员（过时的功能）
+* 移除了 Globgabgalab
+* 更新了中文本地化（感谢 ycwei982）
+
+#### GUI（图形用户界面）
+
+* 加入了可以用来编辑玩家录制动作的玩家录制编辑 GUI
+* 添加了在伪装选择器中的姿势编辑器
+* 重制了大部分的 GUI 到一种基于仪表盘设计的 GUI
+* 重制了模型方块 GUI
+* 重制了导演方块 GUI
+* 重制了模型编辑器 GUI
+    * 添加了一个可以基于一个生物创建模型的按钮
+
+#### 导演方块
+
+* 加入了更好的拷贝技术（由 Olrik&Flynn 建议）
+* 添加了导演方块配置选项：开始和停止命令，重复，关闭红石信号的改变，在播放时隐藏方块和展示名字
+* 加入了新的回放特性：开始时的生命值，启用的回放和使用假的玩家而不是演员。
+
+#### 自定义模型
+
+* 将后端自定义模型的代码从 Metamorph 移回了 Blockbuster
+* 在 OBJ 代码中加入了四方体的支持
+* 加入了来自 C4D 导出的 OBJ 模型支持（由 Andruxioid 建议）
+* 加入了 OBJ 材料文件的支持（必须自己手动打开 `providesMtl` 模型属性）
+    * 加入了对于非标准的 `map_Kd_linear` 方式，表明这个材质应该使用线性插值
+    * 添加了对于材料材质的 mipmap 支持
+    * 添加了特殊的 NBT 标签用来指定对于给定的材料的自定义材质
+* 加入了可以用来关闭默认 Minecraft 的阴影的 `shading` 肢体属性
+* 加入了可以用来关闭 lightmap 阴影（在黑暗中发光）的 `lighting` 肢体属性
+* 加入了可以用来分配一个可以被装备模型创建的装备槽的 `slot` 肢体属性
+* 加入了可以让肢体看起来立体，像 MPM/CNPC mod 的样子的 `is3D` 肢体属性（由 snifferrish 建议）
+* 加入了可以在图形用户界面中设定模型的缩放的 `scaleGui` 模型属性
+* 加入了 `skins`模型属性，允许模型指定一个额外的模型，从中可以顺着它自己的皮肤引用他的皮肤（由 Andruxioid 建议）
+* 加入了模型黑名单功能，就是用模型的文件夹名称加一个 `__` 实现的
+* 加入了在默认模型中更多的姿势
+* 改进了自动载入 OBJ 功能，可以自动创建出在 OBJ 文件中找到的相同名称的物体的肢体
+* 改进了默认模型 `steve`，`alex` 和 `fred` ，加入了锚点肢体，让调整姿势更简单
+* 改进了模型重载代码，当模型文件改变后只会重载模型
+
+#### 命令
+
+* 加入了可以把手上拿的东西放在头部槽的 `/on_head` 命令 
+* 加入了一些 `/record` 次级命令用来扩展玩家录制编辑：
+    * `/record origin` – 允许基于玩家的位置或者给定的坐标改变总体位置（感谢 Olrik&Flynn）
+    * `/record dupe` – 允许复制一个玩家录制（感谢 Agirres）
+    * `/record prolong` – 允许让真正的玩家录制提前或推迟播放
+    * `/record tp` – 允许玩家传送到指定的玩家录制中的一帧（感谢 Olrik&Flynn）
+    * `/record clean` – 允许在给定的范围中清理/设定帧的特性（感谢 Olrik&Flynn）
+* 加入了 `[path]` 参数到 `/model clear` 命令，可以指定只清理一个模型的皮肤
+* 加入了 `[force]` 参数到 `/model reload` 命令，可以强制重新加载模型，还有，`/model reload` 现在也会在客户端上重载模型了
+* 修复和稍微改进了 `/model export` 命令
+
+#### 伤害控制
+* 恢复在损坏控制会话期间删除的磁贴实体
+* 删除在损坏控制会话期间创建的实体
+
+#### 模型方块
+
+* 加入了一个可以在物品栏/作为拿着的物品的渲染出模型方块的功能（仅适用于 1.12.2）
+* 加入了模型方块的全局渲染
+* 加入了旋转顺序，通用滑块缩放，可选实体样的阴影（由 _TroloTroll_ 建议）和物体叠放设定到模型方块
+* 修复了模型方块会连接到附近的栅栏（由 _TroloTroll_ 报告）
+* 移除了破坏的粒子
+
+#### 录制
+
+* 修复了使用物品的动作不会根据演员手上拿着的东西来操作的问题
+* 修复了当物品在使用某些动作时从演员的手上消失的问题
+* 从物品 ID 切换到了 `ItemStack` 来同等追踪物品
+
+在 [CurseForge](https://minecraft.curseforge.com/projects/blockbuster) 上下载。别忘了安装 [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。
+
 ## 版本 1.4.10 (模型方块)
 
 ​
@@ -76,7 +166,7 @@ Blockbuster的更新日志。
 * 修复了攻击动作 (需要将难度调到简单，用来击打玩家)
 * 挥手的时候发出刷刷声 （可以调节，默认关闭）
 
-在[CurseForge](https://minecraft.curseforge.com/projects/blockbuster)上下载。别忘了安装[Metamorph](https://minecraft.curseforge.com/projects/metamorph)。
+在 [CurseForge](https://minecraft.curseforge.com/projects/blockbuster) 上下载。别忘了安装 [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。
 
 ## 版本 1.4.8 (模型编辑器集成)
 
