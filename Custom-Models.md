@@ -31,20 +31,19 @@ OBJ 在 Blockbuster 工作的方式非常简单。OBJ 和材料只会在明确�
 
 ### 自动载入 OBJ 文件
 
-如果你想最大化地掌握一个模型的控制权，你也许要一个 `model.json` 文件，但是必须提前调整好，可能操作起来会变得复杂。
-If you want to have maximum control over a model, you might want to have a `model.json` file, but those must be configured first, which might is longer. That's why there is a solution which allows you to omit `model.json` file for simple OBJ models.
+如果你想最大化地掌握一个模型的控制权，你也许要一个 `model.json` 文件，但是必须提前调整好，可能操作起来会变得复杂。所以这就是为什么这里会有一个更简单的方式让你为简单的 OBJ 模型创建 `model.json`。
 
-The way this mechanism works is, it's internally creates a model from objects it found in the OBJ file, and then uses it as a regular model. This way you can kind of auto generate the `model.json` file, but also makes it easier to setup an OBJ model.
+是这样的，它整体地把 OBJ 文件中所找到的物体创建成一个模型，然后用它作为通常模型。可以说做自动生成了 `model.json` 文件，但它还是让设置一个 OBJ 模型变得简单了些。
 
-### More about materials
+### 更多的关于材质
 
-Material files support range of properties for materials, however, Blockbuster doesn't care much about all of them due to how Minecraft's rendering system works. It cares about few in particular. For every material, Blockbuster reads only following properties in material's definition:
+材料文件支持一范围的对材料设定的属性，然而 Blockbuster 并不关心他们，因为 Minecraft 的渲染系统工作起来就是这样。它只会关心一部分。对于每个材料文件，Blockbuster 只会阅读以下几个在材料中定义的属性：
 
-- `Kd` – diffuse color of the material, if `map_Kd` isn't specified, then the mesh with this material becomes fully covered by this color.
-- `map_Kd` – tells Blockbuster whether this material uses a texture.
-- `map_Kd_linear` (**non-standard** property) – tells Blockbuster to make the texture of this material smooth.
+- `Kd` – 材料所发散的颜色。如果 `map_Kd` 没有被指定，那么这个材料的网格都会被这个颜色全部覆盖。
+- `map_Kd` – 告诉 Blockbuster 这个材料到底用不用材质。
+- `map_Kd_linear` (**非标准的** 属性) – 告诉 Blockbuster 要不要把这个材料平滑处理。
 
-#### Material textures
+#### 材料的材质
 
 Textures specified in materials are behaving differently from the main texture selected in morph picker. For every material, Blockbuster creates a folder within `skins/` folder where you can place a texture. The texture within a material folder should be called `default.png`.
 
