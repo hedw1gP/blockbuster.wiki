@@ -20,9 +20,27 @@
 
 ### Blockbuster 一直在崩溃！怎么办！
 
-也许是一个Bug，或者用错了Metamorph版本。在上报bug前，请确定你用了正确Metamorph和Blockbuster的版本。
+也许是一个Bug，或者用错了 Metamorph 版本。在上报 bug 前，请确定你用了正确 Metamorph 和 Blockbuster 的版本。
 
 为了查找你需要什么版本的Metamorph，前往 <!-- 操他妈多复杂的 --> 更新日志：[GitHub](https://github.com/mchorse/blockbuster/blob/master/CHANGELOG.md) 或者解压 `blockbuster.jar` (随便哪个解压工具)然后用 ~~vim~~ 文本编辑器打开文件 `CHANGELOG.md`。
+
+### 我录制了一个演员杀了另外一个演员。他没死。怎么办？
+
+演员死不了，是因为演员造成的伤害始终是 `2.0`，和他们手上拿着什么东西攻击无关。所以，如果你打了四下杀死了演员（也就是平均每次 `5.0` 伤害），然后你也需要做其中之一：
+
+1. 不要使用那么厉害的武器了。直接打他 10 下然后假装他死了。
+2. 或者，在录制的时候杀了他，然后找到演员被杀死的那一瞬间的 tick（可以使用 `/record search` 命令或者使用 Aperture 的相机编辑器），然后使用以下命令添加一个 `damage` 动作：
+
+```
+/record add %filename_of_recording% %your_tick% damage {Damage:20}
+```
+
+`%filename_of_recording%` 是演员的录制 ID，`%your_tick%` 是上面所找到的那个 tick。这个命令将会给那个演员造成 `20.0` 的伤害（应该可以致死了）。
+
+### 我录制了我的演员去打其他人，但是当我想让他攻击我的时候，演员没对我造成伤害。怎么办？
+
+我不知道确切的发生了什么事情，但看起来好像是因为和平难度关闭了所有的来自生物的伤害（包括演员）。把难度换到简单，让你的演员去攻击生存模式玩家。
+I'm not sure why exactly this happens, but it looks like peaceful difficulty disables any damage that comes from mobs (including actors). Change your difficulty to easy to make your actor hit survival players.
 
 ### 为什么中文翻译这么烂！
 

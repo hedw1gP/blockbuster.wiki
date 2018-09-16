@@ -45,9 +45,9 @@ OBJ 在 Blockbuster 工作的方式非常简单。OBJ 和材料只会在明确�
 
 #### 材料的材质
 
-Textures specified in materials are behaving differently from the main texture selected in morph picker. For every material, Blockbuster creates a folder within `skins/` folder where you can place a texture. The texture within a material folder should be called `default.png`.
+在材料中指定的材质会与在伪装选择器中的主材质不同。对于每一个材料，Blockbuster 会创建一个在 `skins/` 里的一个文件夹，可以用来放置材质，放在文件夹里的这个材质应该要被叫做 `default.png`。
 
-For example, if your OBJ has 3 materials named `a`, `b` and `c` which provide textures (`map_Kd` is present in material definition), then that's how the model's file structure should look like this:
+举个例子，如果你的 OBJ 有三个材料，分别叫做 `a`，`b` 和 `c`，它们来提供材质（在材料中的 `map_Kd` 定义的属性），那么这就是文件夹的结构：
 
     model.json
     model.obj
