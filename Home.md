@@ -6,6 +6,8 @@
 
 本百科是写给 Blockbuster 版本 `1.5`。Blockbuster mod 目前在 Minecraft `1.10.2`, `1.11.2` 和 `1.12` 可用，它还依靠  [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。你想知道Blockbuster的一切都在这个百科里面。如果有什么东西缺失了，让我知道。
 
+[英语原文/English Version](https://github.com/mchorse/blockbuster/wiki)。
+
 ### 目录
 
 这个目录是按照复杂性排列的 (基础 -> 复杂)。
@@ -26,7 +28,7 @@
 
 本百科可能会有一些跑题的话。如果你想直接进入正题，记得跳过这些话。它们很简单就能找到。
 
-### 公共服务器腐竹注意：
+### 公共服务器服主注意：
 
 我不推荐在公共服务器使用这个 mod，因为安全问题。Blockbuster mod 没法改进来提供完美无限制的体验，说不定还会带来一些 DDos 问题。
 
