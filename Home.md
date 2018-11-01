@@ -1,3 +1,7 @@
+# 这个百科正在修订。请参考英文原文。
+
+*todo: chart link*
+
 欢迎来到Blockbuster mod的百科！
 
 > Blockbuster 是一个Minecraft Mod可以让你在单人游戏下创作短片，无需去召集和管理一大堆演员和相机们。
