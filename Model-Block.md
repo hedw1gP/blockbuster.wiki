@@ -1,19 +1,19 @@
-**Model block** was added in Blockbuster `1.4.10`, and it can be used to place morphs registered or created by Metamorph (including Blockbuster's custom models) as the block.
+在 Blockbuster `1.4.10` 中加入了 **模型方块**，可以用来以方块形式已注册的或者由 Metamorph 创建的（包括 Blockbuster 自定义模型）模型。
 
-You could use this capability to place decorations (such as statues, action figures, etc.), hold morphs in the hands or head slot (available only in 1.12.2 build) or even create full scale maps (OBJ).
+你可以使用这个特性来放置装饰物（比如雕像，手办等），把伪装物品哪在手上或者戴在头上（仅在 1.12.2 版构建可用），甚至创建全缩放的地图（OBJ）。
 
-Besides choosing morphs, model block allows you to edit basic model transformations such relative position, rotation and scale. It also supports editing of equipment slots.
+除了选择伪装，模型方块还允许你编辑基本模型变换，比如绝对位置，旋转和缩放。它也支持编辑佩戴槽。
 
-To configure the model block, simply right click on it.
+要设置模型方块，只需右键它。
 
-## How to put a custom model on head or in hand? (1.12.2 only)
+## 如何把自定义模型戴在脑袋上或拿在手里？（仅 1.12.2）
 
-In `1.12.2`, Forge introduced a pretty nice feature which allows modded items to have custom rendering (like in hand, on head or in inventory). This feature allowed me to make model block render in hands.
+在 `1.12.2`，Forge 加入了一个非常棒的新功能可以允许 Mod 中的物品运用它们的自定义渲染（比如在手上，在头上，或者在物品栏中）。这个功能可以让这个 Mod 在手上渲染物品。
 
-By default model block will be displayed as `fred` morph, but if you want to change the morph of this model block and use it as a cool hat or an epic sword, you need to follow these steps:
+默认情况下，模型方块会以 `fred` 伪装显示，但如果你想改变这个模型方块里面的伪装，用它作为一顶帽子或者一把剑，你需要：
 
-1. Put a model block on the ground
-2. Pick a morph, and optionally configure transformations
-3. Press the **Pick block** (which is middle mouse click) key while holding *Ctrl*.
+1. 在地上放置一个模型方块
+2. 选择一个伪装，可选调节变换
+3. 在按住 *Ctrl* 的时候，按下 **拾起方块** （鼠标中键）。
 
-That's basically it. However, the model might not look as you wanted it to appear, i.e. it's not positioned correctly, or slightly bigger/smaller. That's where model block transformations come in handy. Tweak the transformations and then pick the block again. Tweak it until you're happy with the result.
+基本就是这样。然而，模型可能不会像你想象的那样显示，比如，它的位置不对，它太大/太小。这就是为什么要存在模型方块变换的原因。调整方块的变换，然后再拿在手上。调整到你满意为止。
