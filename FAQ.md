@@ -40,7 +40,6 @@
 ### 我录制了我的演员去打其他人，但是当我想让他攻击我的时候，演员没对我造成伤害。怎么办？
 
 我不知道确切的发生了什么事情，但看起来好像是因为和平难度关闭了所有的来自生物的伤害（包括演员）。把难度换到简单，让你的演员去攻击生存模式玩家。
-I'm not sure why exactly this happens, but it looks like peaceful difficulty disables any damage that comes from mobs (including actors). Change your difficulty to easy to make your actor hit survival players.
 
 ### 为什么中文翻译这么烂！
 
