@@ -81,7 +81,7 @@
 
     /model reload [force]
 
-This will reload models in Blockbuster mod. If `[force]` argument is omitted, then only the models whose files (`model.json`, `model.obj` or `model.mtl`) were modified will be reloaded. Otherwise, if `[force]` was specified as `1` or `true`, Blockbuster will reload all models, no matter whether the model was modified or not.
+这会让模型在 Blockbuster Mod 中重载。 If `[force]` argument is omitted, then only the models whose files (`model.json`, `model.obj` or `model.mtl`) were modified will be reloaded. Otherwise, if `[force]` was specified as `1` or `true`, Blockbuster will reload all models, no matter whether the model was modified or not.
 
 This command is useful for server owners, it allows you to reload server side models without reloading the server.
 
