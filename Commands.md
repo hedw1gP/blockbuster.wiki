@@ -6,7 +6,7 @@
 |------|-----------|
 |由`<` 和 `>`包围|必须参数。|
 |由`[` 和 `]`包围|可选参数。|
-|在参数里的 `|`|或者 （举个例子, `<a|b>` 就是 `a` 或 `b`的任何一个）。|
+|在参数里的 &#124; |或者 （举个例子, <a&#124;b> 就是 `a` 或 `b` 的任何一个）。|
 |在参数后的 `...` |多个值，含义通常会在合适的地方解释。|
 
 # 动作命令
@@ -81,11 +81,11 @@
 
     /model reload [force]
 
-这会让模型在 Blockbuster Mod 中重载。 If `[force]` argument is omitted, then only the models whose files (`model.json`, `model.obj` or `model.mtl`) were modified will be reloaded. Otherwise, if `[force]` was specified as `1` or `true`, Blockbuster will reload all models, no matter whether the model was modified or not.
+这会让模型在 Blockbuster Mod 中重载。如果没有指定 `[force]` 参数，则只有那些修改过（`model.json`，`model.obj` 或 `model.mtl`）文件的模型会被重载。如果指定 `[force]` 参数为 `1` 或 `true`，Blockbuster 将会重载所有模型，无论他们是否被编辑过。
 
-This command is useful for server owners, it allows you to reload server side models without reloading the server.
+这个命令对于服主们很有用，它允许你在无需重启服务器的情况下重载服务端模型。
 
-Also, keep in mind that Blockbuster by default is reloading models (with no force) once you enter one of the Blockbuster or Metamorph GUIs on the client side.
+同时也请注意，默认情况下在进入 Blockbuster 或 Metamorph 的图形用户界面时，Blockbuster 会（没有指定强制地）重载一遍模型。
 
 ## 导出模型
 
@@ -93,7 +93,7 @@ Also, keep in mind that Blockbuster by default is reloading models (with no forc
 
     /model export <mob_type> [data_tag]
 
-你可以使用 「Tab 自动完成」 来轮选可用的 `<mob_type>`。
+你可以使用 *Tab 自动完成* 来轮选可用的 `<mob_type>`。
 
 如果模型成功导出了，一条带有指向导出的 **自定义模型** 的链接会留在屏幕上。否则可能是因为以下原因导致失败：
 
@@ -146,7 +146,7 @@ Also, keep in mind that Blockbuster by default is reloading models (with no forc
 
 从 `1.4.7` 起，Blockbuster 加入了一个新 **命令**。这个 **命令** 包含了一些用于 **玩家录制** 的次级命令。它可以用来获得关于 **玩家录制** 和单独动作的信息，搜索编辑动作。
 
-In `1.5`, Blockbuster introduces player recording editor GUI for editing actions. You can use it instead of `/record add`, `/record search` and `/record remove`, but there are also other useful *sub-commands* which aren't featured in the GUI, since those aren't as difficult to use.
+从 `1.5` 起，Blockbuster 加入了图形化的玩家录制编辑器，可用来编辑动作。你可以使用编辑器代替 `/record add`，`/record search` 和 `/record remove`，但仍然有部分不是特别难的 *次级命令* 没有在编辑器中使用。
 
 更多信息，查看 **[玩家录制](./Player-Recording)** 和 **[动作](./Actions)** 页面。
 
@@ -158,129 +158,129 @@ In `1.5`, Blockbuster introduces player recording editor GUI for editing actions
 
 这个命令将会输出关于 **玩家录制** 的一些属性，比如格式版本，帧之间的延迟，内含有多少帧，等等。
 
-## Duplicating player recording file
+## 拷贝玩家录制文件
 
-With `/record dupe` sub-command, you can create duplicate given player recording to a new file:
+使用 `/record dupe` 次级命令，你可以拷贝一份玩家录制到一个新的文件：
 
     /record dupe <filename> <new_filename>
 
-This will create a copy of player recording `<filename>` file in the player recording folder under a `<new_filename>` file. This way you can back up easily player recording files, or use `/record clean` and `/record origin` to create some effects involving duplicate player recordings. 
+这将把 `<filename>` 中的玩家录制内容，拷贝到玩家录制文件夹中名为 `<new_filename>` 的文件。使用它你便可以轻松地备份玩家录制文件，或者使用 `/record clean` 和 `/record origin` 来创作出一些需要拷贝多份玩家录制的效果。
 
-## Get information about an action
+## 获取一个动作的信息
 
-With `/record get` sub-command, you can get the type and data of action. Use following syntax of the command:
+使用 `/record get` 次级命令，你可以获取动作的种类和数据。使用以下命令句式：
 
     /record get <filename> <tick>
 
-This command will output a list of actions, stating its type, index (at its `<tick>`) and data tag at tick `<tick>` in **player recording** named `<filename>`.
+这个命令将会输出储存在名为 `<filename>` 中的玩家录制里，包含着的一列表的动作：标志着种类，（在 `<tick>` 中的）索引号，和在 `<tick>` 时的数据标签。
 
-This command will inform you if there's no action at `<tick>`, no available **player recording** named `<filename>` or the `<tick>` argument is out of bounds.
+这个命令会在 `<tick>` 里没有动作时，没有名为 `<filename>` 的 **玩家录制** 时，或者 `<tick>` 超出范围的时候提醒你。
 
-## Search for actions of specific type
+## 搜索特定种类的动作
 
-With `/record search` sub-command, you can find actions for given type. Use following syntax of this sub-command:
+使用 `/record search` 次级命令，可以寻找你所给定的动作。使用以下命令句式：
 
     /record search <filename> <action_type> [limit] [output_tags]
 
-This command will output ticks and indices, at which action with type `<action_type>` was found. You can also limit amount of entries to be output by specifying `[limit]` (-1 for unlimited) and whether you also want to see content of this action by specifying `[output_tags]` boolean (`1`, `true` or `0`, `false`) argument.
+这个命令将会输出找到的 `<action_type>` 指定的动作类型，所在的 tick 和对应的索引号。你也可以通过指定 `[limit]`（-1 为无限）限制输出个数，以及 `[output_tags]`（`1`，`true` 或 `0`，`false`）来决定是否想看动作里的数据。
 
-You can use *tab completion* for `<action_type>` argument.
+你可以使用 *Tab 自动完成* 来轮选可用的 `<action_type>`。
 
-## Modifying actions
+## 对动作进行改动
 
-First, let me explain indices. Every `<tick>` might store several actions, as it is explained in other documents related to **player recording**. To refer to given action in a `<tick>`, we use `[index]` argument. First action always starts at `0` index.
+首先，允许咱介绍一下索引号吧。如同在 **玩家录制** 的文档中介绍过的一样，每一个 `<tick>` 里可能会储存着多个动作。为了可以明确指定在 `<tick>` 中的动作，我们使用 `[index]` 参数。第一个动作的索引号总会是 `0`。
 
-### Adding
+### 添加
 
-And finally, with `/record` **command**, you're able to modify (add and remove) any action within **player recording**. Use following syntax of the **command**:
+使用 `/record` 中的 **命令**，你可以修改（添加或移除）任何在 **玩家录制** 里的动作。使用以下 **命令** 句式：
 
     /record add <filename> <tick> <action_type> [data_tag]
 
-This **command** wil add an action at `<tick`> in **player recording** named `<filename>` with `<action_type>` with optional `[data_tag]` in the end of the list.
+这个 **命令** 将会在名为 `<filename>` 的 **玩家录制** 中，在时间为 `<tick>` 的动作列表的末尾加入一个 `<action_type>` 类型，也许包含着 `[data_tag]` 数据的动作。
 
-You can use *tab completion* for `<action_type>` argument.
+你可以使用 *Tab 自动完成* 来轮选可用的 `<action_type>`。
 
-Some actions don't require usage of `[data_tag]`, while other do. `[data_tag]` argument is similar to structure of `/summon` command's `<data_tag>` [argument](http://minecraft.gamepedia.com/Commands#summon). For more information about constructing the `[data_tag]` argument, see **[actions](./Actions)** page.
+有些动作无需指定 `[data_tag]`，但有些需要。`[data_tag]` 参数的结构和 `/summon` 命令中的 `<data_tag>` [参数](http://minecraft.gamepedia.com/Commands#summon)结构很相似。查看 **[动作](./Actions)** 页面了解更多关于 `[data_tag]` 的结构。
 
-### Removing
+### 移除
 
-To remove an action, use `/record remove` *sub-command*:
+若要移除一个动作，使用 `/record remove` *次级命令*：
 
     /record remove <filename> <tick> [index]
 
-This **command** will remove an action in **player-recording** `<filename>` at given `<tick>` and `[index]`. If `[index]` argument is omitted, then this command will remove all actions at given `<tick>`.
+这个 **命令** 将会移除文件名为 `<filename>` 的 **玩家录制** 中，在 `<tick>` 时，索引号为 `[index]` 的动作。如果没有指定 `[index]` 参数，则在 `<tick>` 上的所有动作都将被移除。
 
-## Modifying frames
+## 对帧进行改动
 
-### Changing origin
+### 修改源的位置
 
-If you want to change the initial position (and maybe rotate the player recording from original origin), use following *sub-command* syntax:
+如果你想修改整体的位置（或者也许想转一下玩家录制的位置），使用以下 **次级命令** 句式：
 
     /record origin <filename> [rotation] [x] [y] [z]
 
-This command will change the origin point of frames and actions to either `[x]`, `[y]` and `[z]` (if all three of them are specified), or to current player's position. Besides that, you can also specify `[rotation]` in degrees, which will rotate all frames and actions, across Y axis, relative to original origin point.
+这个命令将会改移动整个玩家录制的中心位置到 `[x]` `[y]` `[z]`（若三个参数全部指定），或者移动到玩家当前所在的位置。除了移动，你还可以以度为单位，指定 `[rotation]`，围绕 Y 轴来旋转所有帧和动作。
 
-### Cleaning/replacing frame values
+### 清除、替换帧的值
 
-With `/record clean` command you can modify specific frame properties, and set it to a given value.
+使用 `/record clean` 命令，你可以指定特定帧的属性，将属性设为一个值。
 
     /record <filename> <property> [value] [from] [to]
 
-This command will take given player recording by `<filename>` and replace all values of given `<property>` from `[from]` to `[to]` to either given `[value]` (it accepts `~` relative values) or frame value found at `[from]` frame.
+这个命令将会给名为 `<filename>` 的玩家录制，从 `[from]` 到 `[to]` 内的所有 `<property>` 类型的值替换为 `[value]`（支持 `~` 的固定一个值），或者在 `[from]` 帧替换帧值。
 
-If `[from]` isn't specified, then this command will use `0` (first frame) as a default value.  
-If `[to]` isn't specified, then this command will use length of the player recording.  
-While `<property>` argument controls which property you want to modify. It can be one of those:
+如果没有指定 `[from]`，这个命令将会使用默认值 `0`（第一帧）。
+如果没有指定 `[to]`，这个命令将会使用玩家录制的长度。
+`<property>` 控制着你将要编辑的属性。它可以是：
 
-* `x` – position's x coordinate
-* `y` – position's y coordinate
-* `z` – position's z coordinate
-* `yaw` – body's yaw angle
-* `yaw_head` – head's yaw angle
-* `pitch` – head's pitch angle
+* `x` – 位置的 X 坐标
+* `y` – 位置的 Y 坐标
+* `z` – 位置的 Z 坐标
+* `yaw` – 身体的偏航角度
+* `yaw_head` – 头的偏航角度
+* `pitch` – 头的俯仰角度
 
-To make it appear less abstract, here are several examples.
+为了让这个命令显得不是那么生疏，咱来举几个例子。
 
-#### Removing vertical head shaking
+#### 移除垂直的头部晃动
 
-Let's say you recorded a dialogue scene, and you made a lot of vertical head shaking, and you need to remove that. Let's say you want to remove that only in a small section of the scene, somewhere around `100` and `400` ticks.
+假如说你录制了一个对话的场景，但是你做出了太多的垂直头部摇晃，现在你需要移除他们。假如说，你只想移除这个场景在大约 `100` 到 `400` 帧的垂直头部晃动。
 
-Use following command to remove vertical head shaking:
+使用以下命令移除垂直头部晃动：
 
     /record clean dialogue_1 pitch ~ 100 400
 
-`~` allows you to specify a relative value, in this case making the `[value]` argument omitting it. Which in result simply replaces all pitch values from `100` to `400` to original pitch value at frame `100`.
+用 `~` 可以指定一个附属值，这可以让 `[value]` 延续下去。运行了这个命令后，从 `100` 到 `400` 帧的头部俯仰角度都会被替换成在 `100` 帧的值。
 
-#### Creepy head turn
+#### 吓人的转头
 
-Let's say you're making a scene where the character's head suddenly turns another direction. Let's say this character's player recording filename is `monster`, this character must turn his head somewhere at around `200` ticks (i.e. ~10 seconds after beginning), and his head's rotation is 180˚.
+假如说你正在制作一个角色，突然间这个角色的头部转向了相反的方向。假如说这个玩家录制的文件名为 `monster`，这个角色的头正在朝向 180° 的位置，但他必须在大约 `200` 帧的位置（距离开始大约 ~10 秒）转头。
 
-To make the character suddenly turn his head, you need to use `/record clean` with following arguments:
+为了让角色瞬间转头，你需要使用 `/record clean` 命令，并包含以下参数：
 
     /record clean monster yaw_head 0 200
 
-`yaw_head` specifies to change the yaw of the head, while `0` will change the actor's head yaw from 180˚ to 0˚ in all frames from `200` till the end of the of the player recording file.
+`yaw_head` 指定了要更改头部的偏航，`0` 便指定了演员，在 `200` 帧开始到录制的结束，头部偏航的值从原先的 180° 设定成了 0°。
 
-In this situation you can also use `~180` or `~-180` instead of `0`.
+在这种情况下你也可以使用 `~180` 或 `~-180`，而不是 `0`。
 
-## Prolonging a player recording
+## 设置玩家录制播放延迟
 
-If you want to add a pause after and before playback of player recording, use following *sub-command* syntax:
+如果你想在播放玩家录制之前或之后暂停一会，使用以下 *次级命令* 句式：
 
     /record prolong <filename> <post_delay> [pre_delay]
 
-`<post_delay>` adds a pause after player recording finished playing back on an actor, which makes it stay longer before disappearing, while `[pre_delay]` allows to specify a pause before playback starts.
+`<post_delay>` 会在完成回放后暂停玩家录制，于是在消失前能存在更长的时间。`[pre_delay]` 可以让你设置一个在开始播放前的暂停。
 
-## Teleporting to a given frame
+## 传送到特定帧
 
-To teleport to given frame in player recording, use following *sub-command* syntax:
+如要传送到在玩家录制中的一个特定的帧，使用以下 *次级命令* 句式：
 
     /record tp <filename> <tick>
 
-This will teleport yourself to given tick in player recording by name `<filename>`. `<tick>` argument must be more or equal to `0` and less than player recording's length (use `/record info` to find it out).
+这将会把你传送到名为 `<filename>` 的玩家录制的特定一帧。`<tick>` 参数必须要不小于 `0`，并且要不大于整个玩家录制的长度（使用 `/record info` 来获取）。
 
-## Side note regarding string arguments 
+## 对于字符串型参数的特别提醒
 
-All string arguments (`<filename>`, `<model>`, `<skin>`, etc.) can't have spaces! 
+所有字符串类型的参数（`<filename>`，`<model>`，`<skin>`，等等）不可以包含空格！
 
-That's due to the fact how Minecraft's command handler parses arguments, so make sure that you name your `<model>`, `<skin>` or `<filename>` arguments have no spaces.
+这是因为 Minecraft 对命令的处理手段而导致的，所以请确保你在命名你的 `<model>`，`<skin>` 或 `<filename>` 时不包含空格。
