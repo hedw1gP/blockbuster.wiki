@@ -2,6 +2,96 @@
 
 Blockbuster 的更新日志。
 
+## 版本 1.6
+
+这次厚实的大型更新也许没有 `1.5` 大，但它还是带着许多可以扩宽短片创作范围的，超棒的功能的！另外，这次更新也使 Blockbuster 比 `1.5.3` 的时候更加稳定。
+
+这次更新添加了三种新的 Blockbuster 特殊独占伪装，有：图像，序列，录制和结构伪装。还同时添加了其他的几个主要功能：多皮肤，改进的材质选择器，自定义模型平滑投影，在回放时隐藏所有的导演方块（如果打开了在回放中隐藏），在身体部分上的物品槽支持，一些新的图像和自定义模型伪装属性，和许多的 bug 修复！
+
+与 McLib `1.0.1`， Metamorph `1.1.8` 和 Aperture `1.3.1` **兼容**。这不意味着未来的 Metamorph 和 Aperture 版本不会兼容，但旧版的可能不兼容了。
+
+<a href="https://youtu.be/wpfiLTrzTLs"><img src="https://img.youtube.com/vi/wpfiLTrzTLs/0.jpg"></a> 
+
+#### 通用
+
+* 加入了以下配置选项：
+    * 加入了 `演员 > 修复 Y 轴运动` 选项，将会使用客户端的实际 Y 坐标值，而不是来自服务器的，用来修复在跳跃时的下蹲，但会导致不平滑的垂直移动
+    * 加入了 `演员 > 总是渲染演员` 选项，用来总是渲染演员实体，忽略碰撞箱大小（由 Andruxioid 建议）
+* 加入了多皮肤功能到材质选择器，用来合成多个材质到一个材质上
+* 加入了材质管理器面板，用来浏览 Minecraft 已加载的材质
+* 加入了动态 GIF 支持（解决方案来自 [MrCrayfish 的家具 mod](https://github.com/MrCrayfish/MrCrayfishFurnitureMod) 和 [DhyanB](https://github.com/DhyanB/Open-Imaging/blob/master/src/main/java/at/dhyan/open_imaging/GifDecoder.java)）
+* 加入了 **BB 枪** 物品，用来设置一个类似于枪的武器，可以用来射出投射物，并且拥有很多调节选项
+* 加入了按等级划分的模型加载和排序，在 `config/blockbuster/models`（由 Jubb 建议）
+* 改变了玩家录制编辑器方格矩阵中的 tick 位置
+* 改变了材质选择器，用来加入浏览文件夹的功能
+* 修复了因演员使用播放按钮而导致的崩溃（由 ChrissyPixy 报告）
+* 修复了在列表中的重复的玩家录制
+* 修复了在 blockbuster_core mod 的 `@VERSION`（应该是 Andruxioid 报告的） 
+* 修复了 URL 皮肤无法和挤压的层和 /model texture 工作的问题（由 Jubb 报告）
+* 修复了可点击的物品槽，通过伪装选择器
+* 修复了因 tick 越界而导致的崩溃（我想应该和播放前延时有关）（由 STH 报告）
+* 修复了关于图像伪装的空指针问题，当这些弱智 png 链接前往的是他们那些弱智网站，而不是真正的 PNG 文件
+* 修复了 1.11.2 色度方块全部显示为绿色（由 SlySuptic 报告）
+* 修复了模型方块在头上的物品变换
+* 修复了当在材质管理器选择一个材质导致崩溃的问题（由 Andruxioid 报告）
+* 修复了当在玩家死亡后，物品栏 GUI 未同步
+* 修复了配置简介文本显示（由 GroupM 报告）
+* 修复了在模型方块中，阴影没有同步的问题
+* 移除了在主菜单中的模型编辑器按钮
+
+#### Aperture 整合
+
+* 修复了玩家录制列表，不让它完全覆盖玩家录制编辑器
+* 修复了崩溃的相机编辑器初始化（由 ycwei982 和 zoombie 报告）
+* 修复了在 Aperture 整合中，会导致踢出玩家的数据包（由 FairFox 发现）
+* 修复了读取并播放相机模式无法在部分服务器上工作（由 Olrik&Flynn 报告）
+* 修复了当录制编辑器的元素显示在相机编辑器里，导致的一些奇怪的不同步（由 Andruxioid 和 Agirres 报告）
+* 修复了当使用 /record prolong 命令设置播放前/后的延时，无法在相机编辑器里面正常工作
+
+#### 自定义模型
+
+* 加入了 `平滑` 阴影选项到自定义模型和模型编辑器中，会让三角物的投影变得非常平滑
+* 修复了默认的模型在启动时没有被完全加载
+* 修复了小空间的导出怪物模型，加入了搜索框（由 Joziah2 建议）
+* 修复了当从自动 OBJ 生成 JSON 模型时的 `body` 肢体
+* 修复了往 `model.json` 写入材料
+* 修复了挤压的图层，来支持镜像
+
+#### 导演方块
+
+* 加入了按下 F3 即可显示导演方块的渲染（和模型方块一样）（由 ChatpKSK 建议）
+* 改变了当播放一个导演方块（并开启了在播放时隐藏），让所有的导演方块都隐藏（由 GroupM 建议）
+* 改变了隐藏方块时，当走过方块将不会撞上它（由 Jubb 建议）
+* 改变了重命名前缀的方式（替换所有东西，直到最后一个 `_` 和数字）
+* 改变了 `录制` 按钮，使其拥有着和另外的按钮同样的宽度
+* 修复了假玩家在服务器端上的问题，在 `Director#collectActors()`（由 FairFox 和 Cactuz 建议）
+* 
+* Fixed issue with illegal property shit when tile entity director tries to check for hidden blocks (reported by Andruxioid and terbin)
+* Fixed director block's loop mode cloning actors (reported by HerrBergmann and Lycoon)
+* Fix/prohibit inserting invisible characters into Recording ID
+
+#### Morphs
+
+* Added new types of morphs:
+    * Added `sequencer` morph, which takes in any number of morphs and switches between them based on given delay between every sequence (with possible randromizer), which allows creating animated morphs
+    * Added `record` morph, which takes a morph and given player recording and plays it in a loop within the morph, this way it's possible to add alive passengers within models through body part system and etc. (loosely based on ideas of HerrBergmann)
+    * Added `structure` morph, which allows using saved `nbt` structures via the structure block (suggested by El\_Redstoniano)
+* Added support for item slots in body part system
+* Added a couple of properties to `image` morph:
+    * `lighting` option which allows to disable light map on the image morph (suggested by Morris)
+    * `billboard` (Look at player) option which allows orient the image morph to always look at the player
+* Added a couple of properties to custom model morph:
+    * `scale` option which allows scaling the model (like the global scale option in the model editor)
+    * `scaleGui` option which allows scaling the model in GUI cells
+* Changed body part's default rotation by X axis to `180.0` by default
+* Changed morph picker to allow to nullify selected morph by clicking elsewhere in the morph picker
+* Fixed NPE crash with `getPose()` (reported by STH)
+* Fixed NPE crash related to custom (reported by Andruxioid)
+* Fixed body part crash on the server (reported by Skorpion_G)
+* Fixed shading when scaling of image morphs (i.e. enable normal rescale)
+* Fixed body part system in morph editor GUI not showing up
+
+
 ## 版本 1.5.3
 
 这个小更新比起前两次小更新要大得多。这次更新添加了身体部分系统，图片伪装，新的 Aperture 整合，URL 材质，几个小改进和大量的 bug/崩溃修复。
