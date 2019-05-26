@@ -65,18 +65,18 @@ Blockbuster 的更新日志。
 * 改变了重命名前缀的方式（替换所有东西，直到最后一个 `_` 和数字）
 * 改变了 `录制` 按钮，使其拥有着和另外的按钮同样的宽度
 * 修复了假玩家在服务器端上的问题，在 `Director#collectActors()`（由 FairFox 和 Cactuz 建议）
-* 
-* Fixed issue with illegal property shit when tile entity director tries to check for hidden blocks (reported by Andruxioid and terbin)
-* Fixed director block's loop mode cloning actors (reported by HerrBergmann and Lycoon)
-* Fix/prohibit inserting invisible characters into Recording ID
+* 修复了方块实体导演尝试查找隐藏方块导致的非法实体（由 Andruxioid 和 terbin 报告）
+* 修复了导演方块的循环模式克隆多个演员（由 HerrBergmann 和 Lycoon 报告）
+* 修复/避免了在录制 ID 中输入不可见的字符
 
-#### Morphs
+#### 伪装
 
-* Added new types of morphs:
-    * Added `sequencer` morph, which takes in any number of morphs and switches between them based on given delay between every sequence (with possible randromizer), which allows creating animated morphs
-    * Added `record` morph, which takes a morph and given player recording and plays it in a loop within the morph, this way it's possible to add alive passengers within models through body part system and etc. (loosely based on ideas of HerrBergmann)
-    * Added `structure` morph, which allows using saved `nbt` structures via the structure block (suggested by El\_Redstoniano)
-* Added support for item slots in body part system
+* 加入了新的伪装类型：
+	* 加入了 `序列` 伪装，可以选择多个伪装，在它们之间调整，基于给定的每个序列之间的延迟（以及随机），用来创建带有动画的伪装
+	* 加入了 `录制` 伪装，用来在一个玩家录制中录制里面的伪装的玩家录制，然后在这一个 `录制` 伪装中循环播放那个玩家录制。这样就可以创建出诸如活动的乘客，使用肢体系统等等。（不严谨地参照了 HerrBergmann 的想法）
+	* 加入了 `结构` 伪装，用来使用通过结构方块保存的 `nbt` 结构（由 El\_Redstoniano 建议）
+* 加入了在肢体系统中的物品槽支持
+* 加入了
 * Added a couple of properties to `image` morph:
     * `lighting` option which allows to disable light map on the image morph (suggested by Morris)
     * `billboard` (Look at player) option which allows orient the image morph to always look at the player
@@ -90,7 +90,6 @@ Blockbuster 的更新日志。
 * Fixed body part crash on the server (reported by Skorpion_G)
 * Fixed shading when scaling of image morphs (i.e. enable normal rescale)
 * Fixed body part system in morph editor GUI not showing up
-
 
 ## 版本 1.5.3
 
