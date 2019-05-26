@@ -73,23 +73,22 @@ Blockbuster 的更新日志。
 
 * 加入了新的伪装类型：
 	* 加入了 `序列` 伪装，可以选择多个伪装，在它们之间调整，基于给定的每个序列之间的延迟（以及随机），用来创建带有动画的伪装
-	* 加入了 `录制` 伪装，用来在一个玩家录制中录制里面的伪装的玩家录制，然后在这一个 `录制` 伪装中循环播放那个玩家录制。这样就可以创建出诸如活动的乘客，使用肢体系统等等。（不严谨地参照了 HerrBergmann 的想法）
+	* 加入了 `录制` 伪装，用来在一个玩家录制中录制里面的伪装的玩家录制，然后在这一个 `录制` 伪装中循环播放那个玩家录制。这样就可以创建出诸如活动的乘客，使用肢体部分系统等等。（不严谨地参照了 HerrBergmann 的想法）
 	* 加入了 `结构` 伪装，用来使用通过结构方块保存的 `nbt` 结构（由 El\_Redstoniano 建议）
 * 加入了在肢体系统中的物品槽支持
-* 加入了
-* Added a couple of properties to `image` morph:
-    * `lighting` option which allows to disable light map on the image morph (suggested by Morris)
-    * `billboard` (Look at player) option which allows orient the image morph to always look at the player
-* Added a couple of properties to custom model morph:
-    * `scale` option which allows scaling the model (like the global scale option in the model editor)
-    * `scaleGui` option which allows scaling the model in GUI cells
-* Changed body part's default rotation by X axis to `180.0` by default
-* Changed morph picker to allow to nullify selected morph by clicking elsewhere in the morph picker
-* Fixed NPE crash with `getPose()` (reported by STH)
-* Fixed NPE crash related to custom (reported by Andruxioid)
-* Fixed body part crash on the server (reported by Skorpion_G)
-* Fixed shading when scaling of image morphs (i.e. enable normal rescale)
-* Fixed body part system in morph editor GUI not showing up
+* 加入了一些选项到 `图像` 伪装：
+	* `光` 选项，用来关闭在图像上的光线布置（由 Morris 建议）
+	* `看向玩家` 选项用来让图像伪装一直正面对着玩家
+* 加入了一些选项到自定义模型伪装：
+	* `缩放` 选项用来缩放模型（就像在模型编辑器中的全局缩放）
+    * `GUI 缩放` 用来在 GUI 部分中缩放模型
+* 改变了肢体部分的默认 X 轴旋转值，为 `180.0`
+* 改变了伪装选择器，点击空白区域，可取消选择当前的伪装
+* 修复了因 `getPose()` 而导致的空指针崩溃（由 STH 报告）
+* 修复了与自定义相关的空指针崩溃（由 Andruxioid 报告）
+* 修复了肢体部分在服务器上崩溃（由 Skorpion_G 报告）
+* 修复了在缩放图像伪装时的投影（换句话说，启用了正常的重缩放）
+* 修复了肢体部分系统在伪装编辑 GUI 中不显示
 
 ## 版本 1.5.3
 
