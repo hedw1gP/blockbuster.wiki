@@ -41,4 +41,4 @@
 
 如果你有意愿参加和改进翻译，且具备一些基本**Git**使用能力（其实，`git checkout`, `git clone`, `git add`, `git commit`, `git push`, `git pull` 基本就能解决在翻译下的用途），注册一个 GitHub 账号，**fork** 一下 [mchorse/blockbuster](https://github.com/mchorse/blockbuster)，然后在 `dev` 分支里(`git checkout -b dev origin/dev`)进行编辑 `help` 文件夹。
 
-如果有什么翻译错误，而你却不会使用GitHub？没问题！在目前翻译组织的情况下你可以给 Howard Zheng (ycwei982) 在 [Twitter](https://twitter.com/ycwei982)，[新浪微博](https://weibo.com/ycwei982) 发送私信。你也可以加入 [McHorse Tunnel QQ群](https://jq.qq.com/?_wv=1027&k=5LlhDNh) 来反馈你遇到的Bug或翻译错误等等。
+如果有什么翻译错误，而你却不会使用GitHub？没问题！在目前翻译组织的情况下你可以给 智弦正(ycwei982) 在 [Twitter](https://twitter.com/ycwei982)，[新浪微博](https://weibo.com/ycwei982) 发送私信。你也可以加入 [McHorse 用户交流 QQ群](https://jq.qq.com/?_wv=1027&k=5LlhDNh) 来反馈你遇到的Bug或翻译错误等等。
