@@ -2,6 +2,41 @@
 
 Blockbuster 的更新日志。
 
+##版本 1.6.3
+
+此更新引入了对MagicaVoxel（*.vox）模型，场景（存储在文件中并由GUI中管理的远程导向功能）的本地支持，许多新选项，一些不错的调整和工作流增强功能，以及与往常一样的错误和崩溃修复。
+
+<a href="https://www.youtube.com/watch?v=4n5p83KAG4k&t"><img src="https://i.ytimg.com/vi/4n5p83KAG4k/hqdefault.jpg"></a>
+
+与 `McLib 1.0.4`，`Metamorph 1.1.10` 和 `Aperture 1.3.5` 兼容。这并不意味着将来的 `Metamorph` 和 `Aperture` 版本将不兼容，但是较旧的版本很可能不兼容。
+
+* 加入了对`.vox`模型的支持
+* 加入了场景（导演块的远程替代品）（Agirres的提醒）
+* 加入了“第一次使用Blockbuster吗？” 情态（显示有关mod的相关教程信息）
+  * 简体中文用户可直接引导至[简中官方频道](https://space.bilibili.com/472615413)
+* 在F3屏幕上添加了显示 `录制ID` 的功能
+* 加入了`image`变形裁剪选项（左，上，右，下）
+* 加入了 `record` 变形随机跳过选项（由Andruxioid建议）
+* 加入了 `BB gun` 的淡入/淡出选项（由Joziah2建议）
+* 在仪表盘中添加了一个按钮（打开模型文件）来打开models文件夹
+* 在自定义模型变形编辑器中添加了一个按钮，该按钮允许更改模型而无需进行NBT编辑
+* 在导演方块加入了`传送回来`选项以将录制完演员后传送回开始录制的位置
+* 加入了`/record reverse <filename>`命令以反向播放演员（由STH建议）
+* 加入 `/record flip <filename> <axis:X|Z> <coordinate> [center]`以允许创建镜像场景
+* 在仪表盘中将URL从我的主要频道更改为次要频道
+* 更改了模型加载系统，以允许将任何文件名用于`OBJ，MTL` 或`vox`模型文件（但材质文件的名字需要保持一致，也就是说，如果你放进去了一个tractor.obj 文件，那么MTL 文件也要命名为tractor.mtl ）：引述自Chunk7翻译的开发版[更新日志](https://www.yuque.com/docs/share/2d25f540-b5c8-4e56-95f5-d801e77d3d99)
+* 更改了`Dashboard`键绑定以允许按住`Control`键打开仪表盘
+* 修复了聊天前缀的错误配置名称（感谢Lucatim）
+* 修复了与 `poor morph` 搜索相关的崩溃
+* 修复了 `/model convert`不自动完成文件名的问题
+* 修复了挖掘，采矿和其他东西实际上会破坏方块，以防速度过快
+* 修复了播放相机配置文件时，演员在Aperture的预览中消失（播放结束后）的问题
+* 修复了身体部位与 `Idle` 复选框不完全同步（setRotationAndAngles问题）
+* 修复了自定义模型和音序器之间没有任何过渡变形
+* 修复了纹理中的半透明像素显得不透明（由Chunk7报告）
+* 修复了 `billboard` 图像变形选项无法正确处理身体部位的问题
+* 修复了与 `序列发生器` 一起使用时，自定义模型动画姿势无法正确合并的问题（SillySheep报告）
+
 ## 版本 1.6.2
 
 此更新加入了粒子伪装，更好用户体验的 GUI 相关的几个功能，以及一些视觉上的微小调整和许多错误的修复。
