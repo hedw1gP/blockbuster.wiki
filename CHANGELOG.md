@@ -29,7 +29,8 @@ Blockbuster 的更新日志。
 * 修复了聊天前缀的错误配置名称（感谢Lucatim）
 * 修复了与 `poor morph` 搜索相关的崩溃
 * 修复了 `/model convert`不自动完成文件名的问题
-* 修复了挖掘，采矿和其他东西实际上会破坏方块，以防速度过快
+* 修复了挖掘和其他的零零碎碎的能破坏方块的功能执行过于频繁的BUG（来自SillySheep的翻译）
+  * Fixed digging, mining and other stuff actually destroy blocks in case it was too fast（提供原文参考）
 * 修复了播放相机配置文件时，演员在Aperture的预览中消失（播放结束后）的问题
 * 修复了身体部位与 `Idle` 复选框不完全同步（setRotationAndAngles问题）
 * 修复了自定义模型和音序器之间没有任何过渡变形
