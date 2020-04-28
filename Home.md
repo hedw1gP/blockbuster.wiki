@@ -4,7 +4,7 @@
 
 详细请看 `README_CN.md`.
 
-本百科是写给 Blockbuster 版本 `1.5`。Blockbuster mod 目前在 Minecraft `1.10.2`, `1.11.2` 和 `1.12.2` 可用，它还依靠  [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。你想知道Blockbuster的一切都在这个百科里面。如果有什么东西缺失了，让我知道。
+本百科是写给 Blockbuster 版本 `1.6.x`。Blockbuster mod 目前在 Minecraft `1.10.2`, `1.11.2` 和 `1.12.2` 可用（未来将停止支援`1.10.2` `1.11.2` 版本的游戏，它还依靠  [Metamorph](https://minecraft.curseforge.com/projects/metamorph)。你想知道Blockbuster的一切都在这个百科里面。如果有什么东西缺失了，可以告诉我们。
 
 [英语原文/English Version](https://github.com/mchorse/blockbuster/wiki)。
 
