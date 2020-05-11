@@ -158,6 +158,15 @@
 
 这个命令将会输出关于 **玩家录制** 的一些属性，比如格式版本，帧之间的延迟，内含有多少帧，等等。
 
+## 还原录制
+
+使用 `/record restore` 你可以通过替换文件的方式来滚回之前的录制文件。（1.6.2之后Blockbuster会保存玩家最后的5次录制）：
+
+    /record restore <filename> <iteration>
+
+`<filename>` 为玩家录制ID `<iteration>` 为备份号.
+例： `/record restore notch 4` 会互换掉 （交换位置）`notch.dat` 和 `notch.dat~4` 玩家录制之间的位置
+
 ## 拷贝玩家录制文件
 
 使用 `/record dupe` 次级命令，你可以拷贝一份玩家录制到一个新的文件：
